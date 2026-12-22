@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard — BIMATEK</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+  <link rel="stylesheet" href="/css/admin.css" />
+</head>
+<body>
+  <div class="admin-shell">
+    <!-- Sidebar -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar__brand">
+        <img src="/assets/brand/bimatek-logo-light.png" alt="Logo BIMATEK" />
+        <span class="pill pill--purple">Admin</span>
+      </div>
+
+      <nav class="admin-nav" aria-label="Menu Admin">
+        <button type="button" class="active" data-tab="products"><span>Produk Katalog</span></button>
+        <button type="button" data-tab="brands"><span>Brand</span></button>
+        <button type="button" data-tab="categories"><span>Kategori</span></button>
+        <button type="button" data-tab="banners"><span>Banner Promo</span></button>
+        <button type="button" data-tab="inquiries">
+          <span>Inquiry Pengadaan</span>
+          <span id="nav-inquiry-badge" class="admin-nav__badge" style="display:none;">0</span>
+        </button>
+        <button type="button" data-tab="settings"><span>Pengaturan &amp; Akun</span></button>
+      </nav>
+
+      <div style="margin-top:auto;display:flex;flex-direction:column;gap:8px;padding-top:16px;border-top:1px solid var(--border-subtle);">
+        <a href="/" target="_blank" class="btn btn--glass btn--sm">Lihat Website Publik</a>
+        <button type="button" id="logout-btn" class="btn btn--glass btn--sm" style="color:#fca5a5;">Keluar (Logout)</button>
+      </div>
+    </aside>
+
+    <!-- Main Area -->
+    <main class="admin-main">
+      <div class="admin-topbar">
+        <div>
+          <h1 id="admin-page-title">Manajemen Produk</h1>
+          <p style="font-size:0.86rem;color:var(--text-muted);" id="admin-welcome">PT Bintang Utama Teknologi — Panel Pengelola</p>
+        </div>
+        <div style="display:flex;flex-wrap:wrap;gap:10px;">
+          <button type="button" id="btn-open-import" class="btn btn--glass btn--sm">Import Excel / CSV</button>
+          <button type="button" id="btn-open-product-modal" class="btn btn--primary btn--sm">+ Tambah Produk</button>
+        </div>
+      </div>
+
+      <!-- Summary Stats -->
+      <div class="stats-grid">
+        <div class="stat-card"><span>Total Produk</span><strong id="stat-total">0</strong></div>
+        <div class="stat-card"><span>Produk Tayang</span><strong id="stat-published">0</strong></div>
+        <div class="stat-card"><span>Best Seller</span><strong id="stat-bestseller">0</strong></div>
+        <div class="stat-card"><span>Inquiry Baru</span><strong id="stat-inquiries">0</strong></div>
+      </div>
+
+      <!-- TAB 1: PRODUCTS -->
+      <section id="tab-products" class="admin-panel is-active">
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <div style="display:flex;flex-wrap:wrap;gap:10px;flex:1;">
+              <input type="search" id="admin-prod-search" class="input" style="max-width:320px;" placeholder="Cari nama produk, brand, kategori..." />
+              <select id="admin-prod-status" class="select" style="max-width:200px;">
+                <option value="all">Semua Status</option>
+                <option value="published">Tayang (Published)</option>
+                <option value="draft">Draft (Belum Tayang)</option>
+                <option value="bestseller">Best Seller</option>
+              </select>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button type="button" id="btn-publish-all" class="btn btn--glass btn--sm">Tayangkan Semua Draft</button>
+              <a href="/api/admin/products/import-template" class="btn btn--glass btn--sm">Download Template Excel</a>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Foto</th>
+                  <th>Nama Produk</th>
+                  <th>Brand</th>
+                  <th>Kategori</th>
+                  <th>Best Seller</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-products-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 2: BRANDS -->
+      <section id="tab-brands" class="admin-panel">
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <h2>Daftar Brand</h2>
+            <button type="button" id="btn-add-brand" class="btn btn--primary btn--sm">+ Tambah Brand</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Logo</th><th>Nama Brand</th><th>Slug</th><th>Produk</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="admin-brands-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 3: CATEGORIES -->
+      <section id="tab-categories" class="admin-panel">
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <h2>Daftar Kategori</h2>
+            <button type="button" id="btn-add-cat" class="btn btn--primary btn--sm">+ Tambah Kategori</button>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr><th>Nama Kategori</th><th>Slug</th><th>Produk</th><th>Aksi</th></tr>
+              </thead>
+              <tbody id="admin-cats-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 4: PROMO BANNERS -->
+      <section id="tab-banners" class="admin-panel">
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <h2>Banner Promo Beranda</h2>
+          </div>
+          <form id="banner-form" class="form-grid" style="margin-bottom:24px;">
+            <div class="form-group">
+              <label class="form-label">Judul Promo *</label>
+              <input name="title" class="input" required placeholder="Contoh: Paket Pengadaan Laptop Sekolah" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Badge</label>
+              <input name="badge_text" class="input" value="Promo BIMATEK" />
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">Deskripsi Singkat</label>
+              <input name="subtitle" class="input" placeholder="Penawaran khusus untuk pembelian retail maupun instansi." />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Teks Tombol</label>
+              <input name="cta_text" class="input" value="Hubungi BIMATEK" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Link Tujuan</label>
+              <input name="cta_link" class="input" value="/pengadaan" />
+            </div>
+            <div class="form-group form-group--full">
+              <button type="submit" class="btn btn--primary btn--sm" style="width:fit-content;">Simpan Banner Promo</button>
+            </div>
+          </form>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead><tr><th>Badge</th><th>Judul</th><th>Link</th><th>Aksi</th></tr></thead>
+              <tbody id="admin-banners-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 5: PROCUREMENT INQUIRIES -->
+      <section id="tab-inquiries" class="admin-panel">
+        <div class="admin-card">
+          <div class="admin-card__head">
+            <h2>Permintaan Pengadaan Masuk</h2>
+          </div>
+          <div class="table-wrap">
+            <table class="admin-table">
+              <thead>
+                <tr>
+                  <th>Tanggal</th>
+                  <th>Klien &amp; Instansi</th>
+                  <th>Kategori &amp; Kebutuhan</th>
+                  <th>Status</th>
+                  <th>Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="admin-inquiries-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- TAB 6: SETTINGS & PASSWORD -->
+      <section id="tab-settings" class="admin-panel">
+        <div class="admin-card">
+          <h2 style="margin-bottom:18px;">Pengaturan Toko &amp; Google Maps</h2>
+          <form id="settings-form" class="form-grid">
+            <div class="form-group form-group--full">
+              <label class="form-label">Alamat Lengkap Toko</label>
+              <input name="store_address" class="input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Jam Operasional</label>
+              <input name="store_hours" class="input" />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Link Google Maps (Tombol Petunjuk Arah)</label>
+              <input name="maps_url" class="input" />
+            </div>
+            <div class="form-group form-group--full">
+              <label class="form-label">URL Embed Google Maps (Opsional — dari menu Bagikan &gt; Sematkan Peta)</label>
+              <input name="maps_embed_url" class="input" placeholder="https://www.google.com/maps/embed?pb=..." />
+            </div>
+            <div class="form-group form-group--full">
+              <button type="submit" class="btn btn--primary btn--sm" style="width:fit-content;">Simpan Pengaturan Toko</button>
+              <div id="settings-alert" class="alert"></div>
+            </div>
+          </form>
+        </div>
+
+        <div class="admin-card">
+          <h2 style="margin-bottom:18px;">Ganti Password Admin</h2>
+          <form id="password-form" class="form-grid" style="max-width:600px;">
+            <div class="form-group">
+              <label class="form-label">Password Saat Ini</label>
+              <input name="currentPassword" type="password" class="input" required />
+            </div>
+            <div class="form-group">
+              <label class="form-label">Password Baru (min. 8 karakter)</label>
+              <input name="newPassword" type="password" class="input" required minlength="8" />
+            </div>
+            <div class="form-group form-group--full">
+              <button type="submit" class="btn btn--glass btn--sm" style="width:fit-content;">Perbarui Password</button>
+              <div id="password-alert" class="alert"></div>
+            </div>
+          </form>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <!-- MODAL: ADD / EDIT PRODUCT -->
+  <div id="product-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal">
+      <div class="modal__head">
+        <h2 id="product-modal-title">Tambah Produk Baru</h2>
+        <button type="button" class="btn btn--glass btn--sm" data-close-modal="product-modal">Tutup</button>
+      </div>
+      <form id="product-form">
+        <input type="hidden" id="prod-id" />
+        <div class="form-grid">
+          <div class="form-group form-group--full">
+            <label class="form-label">Nama Produk *</label>
+            <input id="prod-name" class="input" required placeholder="Contoh: ASUS Vivobook 14 A1404VA" />
+          </div>
+          <div class="form-group">
+            <label class="form-label">Brand *</label>
+            <select id="prod-brand" class="select" required></select>
+          </div>
+          <div class="form-group">
+            <label class="form-label">Kategori *</label>
+            <select id="prod-category" class="select" required></select>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label class="form-label">Foto Produk Asli (1 Foto Utama — JPG/PNG/WebP/HEIC, maks 8MB)</label>
+            <div id="prod-dropzone" class="dropzone">
+              <img id="prod-preview" class="dropzone__preview" style="display:none;" alt="Preview foto produk" />
+              <p id="prod-dropzone-text" style="font-size:0.86rem;color:var(--text-silver);">Klik di sini atau seret foto produk ke area ini</p>
+              <input type="file" id="prod-image" accept=".jpg,.jpeg,.png,.webp,.avif,.heic,.heif" style="display:none;" />
+            </div>
+            <label style="font-size:0.8rem;color:var(--text-muted);display:inline-flex;align-items:center;gap:6px;margin-top:4px;">
+              <input type="checkbox" id="prod-remove-image" /> Hapus foto saat ini
+            </label>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label class="form-label">Ringkasan Utama di Kartu Produk (Opsional, maks 3 poin)</label>
+            <div style="display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;">
+              <input id="prod-hl-1" class="input" placeholder="Poin 1 (misal: Core i5 Gen 13)" />
+              <input id="prod-hl-2" class="input" placeholder="Poin 2 (misal: RAM 8GB / 512GB)" />
+              <input id="prod-hl-3" class="input" placeholder="Poin 3 (misal: Layar 14&quot; FHD)" />
+            </div>
+          </div>
+
+          <div class="form-group form-group--full">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <label class="form-label">Spesifikasi Teknis Lengkap</label>
+              <button type="button" id="btn-add-spec-row" class="btn btn--glass btn--sm">+ Tambah Baris Spek</button>
+            </div>
+            <div id="spec-rows-wrap" style="margin-top:6px;"></div>
+          </div>
+
+          <div class="form-group form-group--full">
+            <label class="form-label">Deskripsi Produk</label>
+            <textarea id="prod-desc" rows="3" class="textarea" placeholder="Penjelasan singkat keunggulan dan kegunaan produk..."></textarea>
+          </div>
+
+          <div class="form-group form-group--full">
+            <div class="toggle-row">
+              <label><input type="checkbox" id="prod-published" checked /> Tayangkan di Website (Published)</label>
+              <label><input type="checkbox" id="prod-bestseller" /> Tandai Best Seller (Tampil di Beranda)</label>
+              <label><input type="checkbox" id="prod-promo" /> Tandai Promo</label>
+            </div>
+          </div>
+
+          <div class="form-group form-group--full" id="promo-label-wrap" style="display:none;">
+            <label class="form-label">Label Badge Promo (tanpa harga)</label>
+            <input id="prod-promo-label" class="input" placeholder="Contoh: Promo Spesial / Bonus Tas" />
+          </div>
+        </div>
+
+        <div id="product-form-alert" class="alert"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:22px;">
+          <button type="button" class="btn btn--glass" data-close-modal="product-modal">Batal</button>
+          <button type="submit" id="prod-save-btn" class="btn btn--primary">Simpan Produk</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: IMPORT EXCEL / CSV -->
+  <div id="import-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:560px;">
+      <div class="modal__head">
+        <h2>Import Katalog dari Excel / CSV</h2>
+        <button type="button" class="btn btn--glass btn--sm" data-close-modal="import-modal">Tutup</button>
+      </div>
+      <p style="font-size:0.9rem;color:var(--text-silver);margin-bottom:16px;">
+        Unggah file <strong>.xlsx</strong> atau <strong>.csv</strong> untuk memasukkan banyak produk sekaligus. Setelah masuk, Anda tinggal klik <em>Edit</em> pada masing-masing produk untuk mengunggah foto aslinya.
+      </p>
+      <div style="margin-bottom:18px;">
+        <a href="/api/admin/products/import-template" class="btn btn--glass btn--sm">Download Template Excel BIMATEK (.xlsx)</a>
+      </div>
+      <form id="import-form">
+        <div class="form-group">
+          <label class="form-label">Pilih File Excel / CSV</label>
+          <input type="file" id="import-file" accept=".xlsx,.xls,.csv" class="input" required />
+        </div>
+        <div id="import-alert" class="alert"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;margin-top:20px;">
+          <button type="button" class="btn btn--glass" data-close-modal="import-modal">Tutup</button>
+          <button type="submit" id="import-btn" class="btn btn--primary">Mulai Import</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- MODAL: BRAND -->
+  <div id="brand-modal" class="modal-backdrop" role="dialog" aria-modal="true">
+    <div class="modal" style="max-width:520px;">
+      <div class="modal__head">
+        <h2 id="brand-modal-title">Tambah Brand</h2>
+        <button type="button" class="btn btn--glass btn--sm" data-close-modal="brand-modal">Tutup</button>
+      </div>
+      <form id="brand-form">
+        <input type="hidden" id="brand-id" />
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label">Nama Brand *</label>
+          <input id="brand-name" class="input" required />
+        </div>
+        <div class="form-group" style="margin-bottom:14px;">
+          <label class="form-label">Deskripsi Brand</label>
+          <textarea id="brand-desc" rows="3" class="textarea"></textarea>
+        </div>
+        <div class="form-group" style="margin-bottom:18px;">
+          <label class="form-label">Logo Brand (Opsional — PNG/WebP/JPG)</label>
+          <input type="file" id="brand-logo" accept=".jpg,.jpeg,.png,.webp" class="input" />
+        </div>
+        <div id="brand-alert" class="alert"></div>
+        <div style="display:flex;justify-content:flex-end;gap:10px;">
+          <button type="button" class="btn btn--glass" data-close-modal="brand-modal">Batal</button>
+          <button type="submit" class="btn btn--primary">Simpan Brand</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <script src="/js/admin.js" defer></script>
+</body>
+</html>

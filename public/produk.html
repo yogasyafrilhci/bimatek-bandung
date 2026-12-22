@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#ffffff" />
+  <title>Detail Produk — BIMATEK Bandung</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/tokens.css" />
+  <link rel="stylesheet" href="/css/main.css" />
+</head>
+<body>
+  <a href="#main-content" class="skip-link">Lewati ke konten utama</a>
+  <div id="site-loader" class="site-loader" aria-hidden="true">
+    <img src="/assets/brand/bimatek-logo-dark.png" alt="BIMATEK" class="site-loader__logo" width="148" height="36" />
+    <div class="site-loader__bar"></div>
+  </div>
+  <div id="page-transition" class="page-transition" aria-hidden="true"></div>
+
+  <header class="site-header">
+    <div class="container nav-inner">
+      <a href="/" class="brand-logo" aria-label="BIMATEK Beranda">
+        <img src="/assets/brand/bimatek-logo-dark.png" alt="Logo Resmi BIMATEK" width="148" height="36" />
+      </a>
+      <nav aria-label="Navigasi Utama">
+        <ul class="nav-links">
+          <li><a href="/">Beranda</a></li>
+          <li class="has-mega">
+            <a href="/katalog" class="nav-mega-trigger active" aria-expanded="false">
+              Katalog
+              <svg class="nav-mega-chevron" aria-hidden="true" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 12 15 18 9"/></svg>
+            </a>
+            <div class="mega-menu" role="region" aria-label="Menu Katalog BIMATEK">
+              <div class="container mega-grid">
+                <div>
+                  <div class="mega-col__title">Kategori Perangkat</div>
+                  <div class="mega-cat-grid">
+                    <a href="/katalog?category=laptop" class="mega-item"><strong>Laptop</strong><span>Retail, bisnis &amp; gaming</span></a>
+                    <a href="/katalog?category=pc-rakitan" class="mega-item"><strong>PC Rakitan</strong><span>Desktop &amp; workstation</span></a>
+                    <a href="/katalog?category=cctv" class="mega-item"><strong>CCTV</strong><span>Kamera &amp; keamanan</span></a>
+                    <a href="/katalog?category=projector" class="mega-item"><strong>Projector</strong><span>Kelas &amp; ruang rapat</span></a>
+                    <a href="/katalog?category=monitor" class="mega-item"><strong>Monitor</strong><span>Display kerja &amp; desain</span></a>
+                    <a href="/katalog?category=printer" class="mega-item"><strong>Printer</strong><span>Ink tank &amp; laser kantor</span></a>
+                    <a href="/katalog?category=interactive-display" class="mega-item"><strong>Interactive Display</strong><span>Layar sentuh kolaborasi</span></a>
+                    <a href="/katalog" class="mega-item"><strong>Semua Kategori</strong><span>Jelajahi seluruh katalog</span></a>
+                  </div>
+                </div>
+                <div>
+                  <div class="mega-col__title">Brand Populer</div>
+                  <div class="mega-brands">
+                    <a href="/brands/asus" class="mega-brand-pill">ASUS</a>
+                    <a href="/brands/lenovo" class="mega-brand-pill">Lenovo</a>
+                    <a href="/brands/acer" class="mega-brand-pill">Acer</a>
+                    <a href="/brands/hp" class="mega-brand-pill">HP</a>
+                    <a href="/brands/apple" class="mega-brand-pill">Apple</a>
+                    <a href="/brands/axioo" class="mega-brand-pill">Axioo</a>
+                    <a href="/brands/advan" class="mega-brand-pill">Advan</a>
+                    <a href="/brands/msi" class="mega-brand-pill">MSI</a>
+                    <a href="/brands/epson" class="mega-brand-pill">Epson</a>
+                    <a href="/brands/dahua" class="mega-brand-pill">Dahua</a>
+                    <a href="/brands/hikvision" class="mega-brand-pill">Hikvision</a>
+                  </div>
+                </div>
+                <div class="mega-feature-box">
+                  <h4>Pengadaan Instansi &amp; Korporat</h4>
+                  <p>PT Bintang Utama Teknologi mendukung pengadaan resmi via INAPROC, e-Katalog, SIPLah, dan Faktur Pajak (PKP).</p>
+                  <a href="/pengadaan" class="btn btn--nataru btn--sm">Ajukan Pengadaan</a>
+                </div>
+              </div>
+            </div>
+          </li>
+          <li><a href="/pengadaan">Pengadaan</a></li>
+          <li><a href="/tentang">Tentang</a></li>
+          <li><a href="/kontak">Kontak</a></li>
+        </ul>
+      </nav>
+      <div class="nav-actions">
+        <a href="https://wa.me/628982582532" target="_blank" rel="noopener noreferrer" class="btn btn--primary btn--sm btn--desktop">Hubungi WhatsApp</a>
+        <button type="button" id="nav-toggle" class="nav-toggle" aria-label="Buka menu navigasi" aria-expanded="false">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <div id="mobile-drawer" class="mobile-drawer" aria-label="Menu Mobile">
+    <a href="/">Beranda</a>
+    <a href="/katalog" class="active">Katalog Produk</a>
+    <a href="/pengadaan">Solusi Pengadaan</a>
+    <a href="/tentang">Tentang BIMATEK</a>
+    <a href="/kontak">Kontak &amp; Lokasi</a>
+    <a href="https://wa.me/628982582532?text=Halo%20BIMATEK%2C%20saya%20ingin%20konsultasi%20produk." target="_blank" rel="noopener noreferrer" class="btn btn--primary" style="margin-top:16px;">Chat WhatsApp BIMATEK</a>
+  </div>
+
+  <main id="main-content" class="section" style="padding-top:calc(var(--nav-height) + 40px);">
+    <div class="container">
+      <nav class="breadcrumb" id="detail-breadcrumb" aria-label="Breadcrumb">
+        <a href="/">Beranda</a>
+        <span>/</span>
+        <a href="/katalog">Katalog</a>
+      </nav>
+
+      <div id="product-detail-root">
+        <div class="skeleton-card" style="min-height:420px;"></div>
+      </div>
+
+      <section id="related-section" style="margin-top:88px;display:none;">
+        <div class="section-header">
+          <div>
+            <span class="eyebrow">Produk Terkait</span>
+            <h2 class="section-title" style="font-size:1.85rem;">Pilihan Lain yang Mungkin Anda Cari</h2>
+          </div>
+          <a href="/katalog" class="btn btn--glass btn--sm">Lihat Katalog</a>
+        </div>
+        <div id="related-grid" class="product-grid"></div>
+      </section>
+    </div>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid">
+        <div class="footer-col">
+          <a href="/" class="brand-logo" style="margin-bottom:16px;">
+            <img src="/assets/brand/bimatek-logo-light.png" alt="Logo BIMATEK" width="148" height="36" />
+          </a>
+          <p style="max-width:340px;">
+            <strong>PT Bintang Utama Teknologi</strong> — Pusat Penjualan dan Pengadaan Elektronik Laptop, CCTV, Projector Bandung.
+          </p>
+        </div>
+        <div class="footer-col">
+          <h4>Navigasi</h4>
+          <ul>
+            <li><a href="/">Beranda</a></li>
+            <li><a href="/katalog">Katalog Produk</a></li>
+            <li><a href="/pengadaan">Pengadaan Bisnis</a></li>
+            <li><a href="/tentang">Tentang BIMATEK</a></li>
+            <li><a href="/kontak">Kontak &amp; Lokasi</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Kategori Utama</h4>
+          <ul>
+            <li><a href="/katalog?category=laptop">Laptop</a></li>
+            <li><a href="/katalog?category=pc-rakitan">PC Rakitan</a></li>
+            <li><a href="/katalog?category=cctv">CCTV</a></li>
+            <li><a href="/katalog?category=projector">Projector</a></li>
+            <li><a href="/katalog?category=monitor">Monitor &amp; Display</a></li>
+          </ul>
+        </div>
+        <div class="footer-col">
+          <h4>Hubungi Kami</h4>
+          <ul>
+            <li><a href="tel:+628982582532">Telepon: 0898-2582-532</a></li>
+            <li><a href="https://wa.me/628982582532" target="_blank" rel="noopener noreferrer">WhatsApp: 0898-2582-532</a></li>
+            <li><a href="https://www.instagram.com/bimatek_bandung/" target="_blank" rel="noopener noreferrer">Instagram: @bimatek_bandung</a></li>
+            <li><a href="mailto:bimatek189@gmail.com">Email: bimatek189@gmail.com</a></li>
+            <li><p>Istana BEC, Jl. Purnawarman No. 13-15, Lt. 1 Blok F09 &amp; T21–T22, Bandung 40117</p></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>&copy; 2026 BIMATEK — PT Bintang Utama Teknologi. Seluruh hak cipta dilindungi.</span>
+        <span>INAPROC • e-Katalog • SIPLah</span>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
+  <script src="/js/effects-3d.js" defer></script>
+  <script src="/js/main.js" defer></script>
+  <script src="/js/product-detail.js" defer></script>
+</body>
+</html>

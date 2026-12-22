@@ -1,0 +1,64 @@
+/* ==========================================================================
+   BIMATEK — Art-Directed Light Editorial Design Tokens
+   Palette: Refined Deep Purple • Crisp White • Soft Gray
+   PT Bintang Utama Teknologi
+   ========================================================================== */
+
+:root {
+  /* Core Surfaces — White & Soft Gray Hierarchy */
+  --bg-white: #ffffff;
+  --bg-soft: #f6f7fa;
+  --bg-subtle: #eef0f6;
+  --bg-tint: #f5f2ff;
+
+  /* Refined Deep Purple Spectrum */
+  --purple-deep: #241046;
+  --purple-royal: #4c1d95;
+  --purple-primary: #5b21b6;
+  --purple-vivid: #6d28d9;
+  --purple-light: #8b5cf6;
+  --purple-soft: rgba(91, 33, 182, 0.08);
+  --purple-border: rgba(91, 33, 182, 0.22);
+
+  /* Ink & Neutrals */
+  --ink-primary: #11131a;
+  --ink-secondary: #3f4554;
+  --ink-muted: #666e82;
+  --ink-subtle: #9098ab;
+
+  /* Borders */
+  --border-light: rgba(17, 19, 26, 0.08);
+  --border-medium: rgba(17, 19, 26, 0.14);
+
+  /* Semantic */
+  --status-wa: #16a34a;
+  --status-wa-soft: rgba(22, 163, 74, 0.1);
+  --status-success: #15803d;
+  --status-success-soft: rgba(21, 128, 61, 0.1);
+  --status-danger: #dc2626;
+  --status-danger-soft: rgba(220, 38, 38, 0.1);
+
+  /* Typography: Plus Jakarta Sans (Display & Headings) + Inter (Body & UI) */
+  --font-display: 'Plus Jakarta Sans', 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+
+  /* Restrained Architectural Radius */
+  --radius-sm: 8px;
+  --radius-md: 14px;
+  --radius-lg: 20px;
+  --radius-xl: 26px;
+  --radius-pill: 999px;
+
+  /* Soft Layered Shadows */
+  --shadow-xs: 0 1px 2px rgba(17, 19, 26, 0.04);
+  --shadow-sm: 0 4px 14px -2px rgba(17, 19, 26, 0.05), 0 1px 3px rgba(17, 19, 26, 0.03);
+  --shadow-md: 0 14px 36px -10px rgba(36, 16, 70, 0.1), 0 2px 6px rgba(17, 19, 26, 0.04);
+  --shadow-lg: 0 24px 60px -16px rgba(36, 16, 70, 0.16), 0 4px 12px rgba(17, 19, 26, 0.05);
+  --shadow-purple: 0 12px 30px -8px rgba(76, 29, 149, 0.34);
+
+  /* Layout */
+  --container-max: 1280px;
+  --nav-height: 78px;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-expo: cubic-bezier(0.16, 1, 0.3, 1);
+}

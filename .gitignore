@@ -1,0 +1,16 @@
+# Dependencies & environment secrets
+node_modules/
+.env
+.env.*
+
+# SQLite WAL temporary journal files (keep main data/bimatek.db committed!)
+data/*.db-wal
+data/*.db-shm
+
+# Local archives, spreadsheets, Blender source binaries & agent metadata
+*.zip
+*.xlsx
+scripts/blender/blend/
+.agents/
+.DS_Store
+Thumbs.db

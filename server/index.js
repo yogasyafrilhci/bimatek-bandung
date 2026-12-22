@@ -103,7 +103,11 @@ app.use((req, res) => {
   res.status(404).sendFile(path.join(PUBLIC_DIR, 'index.html'));
 });
 
-app.listen(PORT, HOST, () => {
-  console.log(`BIMATEK server berjalan di http://localhost:${PORT}`);
-  console.log(`Admin Dashboard: http://localhost:${PORT}/admin/login`);
-});
+if (require.main === module) {
+  app.listen(PORT, HOST, () => {
+    console.log(`BIMATEK server berjalan di http://localhost:${PORT}`);
+    console.log(`Admin Dashboard: http://localhost:${PORT}/admin/login`);
+  });
+}
+
+module.exports = app;

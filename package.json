@@ -4,7 +4,7 @@
   "description": "BIMATEK (PT Bintang Utama Teknologi) — Premium Interactive Technology Retail & Procurement Platform",
   "main": "server/index.js",
   "engines": {
-    "node": ">=22.14.0"
+    "node": "22.x"
   },
   "scripts": {
     "start": "node server/index.js",

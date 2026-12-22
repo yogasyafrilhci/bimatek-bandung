@@ -1,0 +1,21 @@
+{
+  "version": 2,
+  "functions": {
+    "api/index.js": {
+      "includeFiles": "{data/bimatek.db,public/**}"
+    }
+  },
+  "rewrites": [
+    { "source": "/api/(.*)", "destination": "/api/index.js" },
+    { "source": "/admin", "destination": "/api/index.js" },
+    { "source": "/admin/(.*)", "destination": "/api/index.js" },
+    { "source": "/brands/(.*)", "destination": "/api/index.js" },
+    { "source": "/produk/(.*)", "destination": "/api/index.js" },
+    { "source": "/katalog", "destination": "/api/index.js" },
+    { "source": "/pengadaan", "destination": "/api/index.js" },
+    { "source": "/tentang", "destination": "/api/index.js" },
+    { "source": "/kontak", "destination": "/api/index.js" },
+    { "source": "/healthz", "destination": "/api/index.js" },
+    { "source": "/", "destination": "/api/index.js" }
+  ]
+}

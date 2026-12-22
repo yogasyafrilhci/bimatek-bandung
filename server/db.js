@@ -3,10 +3,21 @@ const path = require('path');
 const bcrypt = require('bcryptjs');
 const { DatabaseSync } = require('node:sqlite');
 
-const DATA_DIR = path.join(process.cwd(), 'data');
-fs.mkdirSync(DATA_DIR, { recursive: true });
+const IS_VERCEL = Boolean(process.env.VERCEL);
+const BUNDLED_DB_PATH = path.join(process.cwd(), 'data', 'bimatek.db');
+let DB_PATH = BUNDLED_DB_PATH;
 
-const DB_PATH = path.join(DATA_DIR, 'bimatek.db');
+if (IS_VERCEL) {
+  const tmpDb = '/tmp/bimatek.db';
+  if (!fs.existsSync(tmpDb) && fs.existsSync(BUNDLED_DB_PATH)) {
+    fs.copyFileSync(BUNDLED_DB_PATH, tmpDb);
+  }
+  DB_PATH = tmpDb;
+} else {
+  const DATA_DIR = path.join(process.cwd(), 'data');
+  fs.mkdirSync(DATA_DIR, { recursive: true });
+}
+
 const db = new DatabaseSync(DB_PATH);
 
 db.exec('PRAGMA journal_mode = WAL;');
